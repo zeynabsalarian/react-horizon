@@ -1,0 +1,44 @@
+@font-face {
+  font-family: poppins;
+  src: url("../assets/fonts/Poppins/Poppins-ExtraBold.ttf");
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/DM-sans/DMSans-Thin.ttf");
+  font-weight: 100;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/DM-sans/DMSans-ExtraLight.ttf");
+  font-weight: 200;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/DM-sans/DMSans-Light.ttf");
+  font-weight: 300;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/DM-sans/DMSans-Regular.ttf");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/DM-sans/DMSans-Medium.ttf");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/DM-sans/DMSans-SemiBold.ttf");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/DM-sans/DMSans-Bold.ttf");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/DM-sans/DMSans-ExtraBold.ttf");
+  font-weight: 800;
+}

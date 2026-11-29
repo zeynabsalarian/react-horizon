@@ -1,0 +1,16 @@
+@import url(./fonts.css);
+@import "tailwindcss";
+
+@theme {
+  --color-secondary-300: #f4f7fe;
+  --color-title: #2b3674;
+  --color-link: #a3aed0;
+  --color-active: #4318ff;
+
+  --font-poppins: poppins;
+  --font-dm-sans: "DM Sans";
+}
+
+/* .font-extrabold {
+  font-family: poppins;
+} */
