@@ -21,7 +21,7 @@ export const links = [
     id: 3,
     title: "Tables",
     icon: <RiBarChartFill />,
-    href: "/Tables",
+    href: "/table",
   },
   {
     id: 4,

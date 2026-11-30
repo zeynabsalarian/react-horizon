@@ -1,7 +1,18 @@
 import { createBrowserRouter } from "react-router";
 // import { RouterProvider } from "react-router";
 import MainLayout from "../Components/Layouts/MainLayout";
+import Dashboard from "../pages/Dashboard/page";
+import Table from "../pages/Table/page";
 
-const router = createBrowserRouter([{ path: "/", element: <MainLayout /> }]);
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <MainLayout />,
+    children: [
+      { index: true, element: <Dashboard /> },
+      { path: "table", element: <Table /> },
+    ],
+  },
+]);
 
 export default router;

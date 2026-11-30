@@ -1,19 +1,8 @@
 import { NavLink } from "react-router";
 
 const index = ({ title, href, icon }) => {
-  // console.log(icon);
   return (
-    <NavLink
-      to={href}
-      // className={({ isActive }) =>
-      //   `${isActive ? "text-title font-bold" : "text-link font-normal"} flex items-center tracking-tight`
-      // }
-    >
-      {/* <span  className={({ isActive }) =>
-        `${isActive ? "text-title font-bold" : "text-link font-normal"} flex items-center tracking-tight`
-      }> */}
-      {/* </span> */}
-
+    <NavLink to={href}>
       {(link) => (
         <>
           <div
@@ -31,9 +20,6 @@ const index = ({ title, href, icon }) => {
           </div>
         </>
       )}
-
-      {/* {icon}
-      {title} */}
     </NavLink>
   );
 };
