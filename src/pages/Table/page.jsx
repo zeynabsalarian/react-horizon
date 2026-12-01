@@ -1,10 +1,10 @@
-import BreadCrumb from "../../Components/Common/BreadCrumb";
+import PagesHeader from "../../Components/Common/PagesHeader";
 
 const page = () => {
   return (
     <>
-      <BreadCrumb />
       <title>Table</title>
+      <PagesHeader title="Table" />
     </>
   );
 };

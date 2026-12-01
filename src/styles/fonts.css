@@ -27,18 +27,28 @@
   src: url("../assets/fonts/DM-sans/DMSans-Medium.ttf");
   font-weight: 500;
 }
-@font-face {
+/* @font-face {
   font-family: "DM Sans";
   src: url("../assets/fonts/DM-sans/DMSans-SemiBold.ttf");
   font-weight: 600;
-}
+} */
 @font-face {
   font-family: "DM Sans";
-  src: url("../assets/fonts/DM-sans/DMSans-Bold.ttf");
+  src: url("../assets/fonts/DM-sans/DMSans-SemiBold.ttf");
   font-weight: 700;
 }
 @font-face {
   font-family: "DM Sans";
   src: url("../assets/fonts/DM-sans/DMSans-ExtraBold.ttf");
   font-weight: 800;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/fonts/Plus-Jakarta-ans/PlusJakartaSans-Regular.ttf");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/fonts/Plus-Jakarta-ans/PlusJakartaSans-Bold.ttf");
+  font-weight: 700;
 }

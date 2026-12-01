@@ -7,9 +7,10 @@
   --color-link: #a3aed0;
   --color-active: #4318ff;
   --color-breadcrumb: #707eae;
-
+  --color-c-gray-500: #e0e5f2;
   --font-poppins: poppins;
   --font-dm-sans: "DM Sans";
+  --font-jakarta: "Plus Jakarta Sans";
 }
 
 /* .font-extrabold {

@@ -1,10 +1,16 @@
-import { useLocation } from "react-router";
+import { useMatches } from "react-router";
 
 const useBreadCrumb = () => {
-  const location = useLocation();
-  const pathName = location.pathname;
+  const matches = useMatches();
 
-  return { pathName };
+  const breadcrumbs = matches
+    .filter((match) => match.handle?.breadcrumb)
+    .map((match) => ({
+      title: match.handle.breadcrumb,
+      path: match.pathname,
+    }));
+
+  return { breadcrumbs };
 };
 
 export default useBreadCrumb;

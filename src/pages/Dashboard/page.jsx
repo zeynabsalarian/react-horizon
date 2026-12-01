@@ -1,11 +1,11 @@
-import React from "react";
-import BreadCrumb from "/src/Components/Common/BreadCrumb";
+import PagesHeader from "../../Components/Common/PagesHeader";
 
 const page = () => {
   return (
     <>
-      <BreadCrumb />
       <title>Dashboard</title>
+
+      <PagesHeader title="Main Dashboard" />
     </>
   );
 };
