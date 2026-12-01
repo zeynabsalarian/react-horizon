@@ -8,7 +8,7 @@ const index = () => {
 
   return (
     <div className="flex gap-1 items-center justify-start text-breadcrumb text-sm">
-      <Link to={"/"}>Page</Link>
+      <Link to={"/"}>First Page</Link>
       <span>/</span>
       <span className="capitalize">
         {pathName === "/" ? "Dashboard" : pathName.slice(1)}
