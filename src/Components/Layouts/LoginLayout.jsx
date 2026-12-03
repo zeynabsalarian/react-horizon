@@ -1,50 +1,91 @@
-import React from "react";
-import { Link } from "react-router";
+import { useContext, useState } from "react";
+import { Link, useNavigate } from "react-router";
+
+import useAuth from "../../lib/Hooks/useAuth";
+import AuthContext from "../../context/AuthContext";
 
 const LoginLayout = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
+  const { checkUser, userIsLogin } = useAuth();
+  const loginUser = (event) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+    setTimeout(() => {
+      checkUser(email, password);
+
+      setIsSubmitting(false);
+    }, 2000);
+  };
+  userIsLogin() ? navigate("/") : navigate("/login");
+
   return (
     <div className="grid grid-cols-2 h-dvh font-dm-sans">
-      <div className="w-102.5 **:w-full">
-        <h1 className="text-title text-4xl">Sign In</h1>
-        <p className="text-link text-base">
-          Enter your email and password to sign in!
-        </p>
-        <form action="">
-          <div>
-            <label htmlFor="email" className=" text-title text-sm">
-              Email*
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="mail@simmmple.com"
-              className="h-12.5 border-c-gray-500 border rounded-2xl p-1 "
-            />
-          </div>
-          <div>
-            <label htmlFor="password" className=" text-title text-sm">
-              Password*
-            </label>
-            <input
-              id="password"
-              type="password"
-              placeholder="Min. 8 characters"
-              className="h-12.5 border-c-gray-500 border rounded-2xl p-1 "
-            />
-          </div>
-          <div className="flex justify-between">
-            <div className="flex items-center justify-start">
-              <input type="checkbox" className="w-2" />
-              <label htmlFor="remember">keep me loged in</label>
+      <div className="flex flex-col justify-center items-center ">
+        <div className="w-102.5 space-y-6 **:w-full ">
+          <h1 className="text-title text-4xl">Sign In</h1>
+          <p className="text-link text-base">
+            Enter your email and password to sign in!
+          </p>
+          <form action="" className="space-y-6" onSubmit={loginUser}>
+            <div>
+              <label
+                htmlFor="email"
+                className=" inline-block text-title text-sm mb-3"
+              >
+                Email*
+              </label>
+              <input
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                id="email"
+                type="email"
+                placeholder="mail@simmmple.com"
+                className="h-12.5 border-c-gray-500 border rounded-2xl p-1 "
+              />
             </div>
-            <Link to="/"> Forget password?</Link>
-          </div>
-          <button type="submit">Sign in</button>
-          <div>
-            not registered yet?
-            <Link to="/">Create an account</Link>
-          </div>
-        </form>
+            <div>
+              <label
+                htmlFor="password"
+                className=" inline-block text-title text-sm mb-3"
+              >
+                Password*
+              </label>
+              <input
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                id="password"
+                type="password"
+                placeholder="Min. 8 characters"
+                className="h-12.5 border-c-gray-500 border rounded-2xl p-1 "
+              />
+            </div>
+            <div className="flex justify-between">
+              <div className="flex items-center justify-start gap-1">
+                <input type="checkbox" id="remember" className="w-4.5!" />
+                <label htmlFor="remember">keep me loged in</label>
+              </div>
+              <Link to="/" className="text-active text-sm text-right">
+                {" "}
+                Forget password?
+              </Link>
+            </div>
+            <button
+              type="submit"
+              className={`bg-active text-white rounded-2xl h-13.5  ${isSubmitting ? "opacity-40" : ""}`}
+            >
+              {isSubmitting ? "Submitting" : "Sign in"}
+            </button>
+            <div className="text-sm tracking-tight">
+              not registered yet?
+              <Link to="/" className="text-active font-bold capitalize pl-1">
+                Create an account
+              </Link>
+            </div>
+          </form>
+        </div>
       </div>
       <div className="h-full relative rounded-bl-[200px] overflow-hidden">
         <img
