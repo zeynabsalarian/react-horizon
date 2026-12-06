@@ -4,12 +4,6 @@ import Sidebar from "/src/Components/Common/Sidebar";
 import { Outlet, useNavigate } from "react-router";
 
 const MainLayout = () => {
-  const { userIsLogin } = useContext(AuthContext);
-  const navigate = useNavigate();
-  // console.log(userIsLogin());
-  useEffect(() => {
-    userIsLogin() ? navigate("/") : navigate("/login");
-  }, []);
   return (
     <div className="bg-secondary-300 w-full h-screen">
       <Sidebar />

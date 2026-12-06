@@ -1,25 +1,35 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-
-import useAuth from "../../lib/Hooks/useAuth";
-import AuthContext from "../../context/AuthContext";
+import { toast } from "sonner";
+import { fetchUsers } from "../../services/auth.service";
 
 const LoginLayout = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const navigate = useNavigate();
-  const { checkUser, userIsLogin } = useAuth();
-  const loginUser = (event) => {
-    event.preventDefault();
-    setIsSubmitting(true);
-    setTimeout(() => {
-      checkUser(email, password);
 
-      setIsSubmitting(false);
-    }, 2000);
+  const navigate = useNavigate();
+
+  const loginUser = async (event) => {
+    setIsSubmitting(true);
+    event.preventDefault();
+    const users = await fetchUsers();
+    const trustUser = await users.find(
+      (user) => user.email === email && user.username === password,
+    );
+
+    if (trustUser) {
+      toast.success("login is  successfully...");
+      setTimeout(() => {
+        navigate("/");
+      }, 1000);
+    } else {
+      toast.error("login is  failed!!!.");
+      navigate("/login");
+    }
+
+    setIsSubmitting(false);
   };
-  userIsLogin() ? navigate("/") : navigate("/login");
 
   return (
     <div className="grid grid-cols-2 h-dvh font-dm-sans">
