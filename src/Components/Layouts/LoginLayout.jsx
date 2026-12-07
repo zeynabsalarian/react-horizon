@@ -20,6 +20,7 @@ const LoginLayout = () => {
 
     if (trustUser) {
       toast.success("login is  successfully...");
+      localStorage.setItem("userToken", `UserTokenIs${trustUser.email}`);
       setTimeout(() => {
         navigate("/");
       }, 1000);

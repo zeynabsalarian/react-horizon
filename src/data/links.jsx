@@ -1,3 +1,4 @@
+import { BiLogOut } from "react-icons/bi";
 import { FaUser, FaUserAlt } from "react-icons/fa";
 import { IoMdHome, IoMdLock } from "react-icons/io";
 import { MdOutlineShoppingCart } from "react-icons/md";
@@ -39,6 +40,12 @@ export const links = [
     id: 6,
     title: "Sign In",
     icon: <IoMdLock />,
-    href: "/Sign-in",
+    href: "/login",
+  },
+  {
+    id: 7,
+    title: "Log Out",
+    icon: <BiLogOut />,
+    href: "/login",
   },
 ];

@@ -1,7 +1,5 @@
-import { useContext, useEffect } from "react";
-import AuthContext from "../../context/AuthContext";
 import Sidebar from "/src/Components/Common/Sidebar";
-import { Outlet, useNavigate } from "react-router";
+import { Outlet } from "react-router";
 
 const MainLayout = () => {
   return (

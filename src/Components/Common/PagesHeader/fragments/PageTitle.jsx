@@ -1,4 +1,4 @@
-const index = ({ title }) => {
+const PageTitle = ({ title }) => {
   return (
     <h1 className="font-dm-sans text-[34px] text-title tracking-tight font-bold">
       {title}
@@ -6,4 +6,4 @@ const index = ({ title }) => {
   );
 };
 
-export default index;
+export default PageTitle;
