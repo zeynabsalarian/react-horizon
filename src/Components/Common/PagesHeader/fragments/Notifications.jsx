@@ -3,7 +3,7 @@ import { MdNotificationsNone } from "react-icons/md";
 
 const Notifications = () => {
   return (
-    <div className=" text-link *:text-lg">
+    <div className="text-slate-500 dark:text-slate-200 *:text-lg">
       <MdNotificationsNone />
     </div>
   );

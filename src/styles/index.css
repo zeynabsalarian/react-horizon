@@ -1,6 +1,8 @@
 @import url(./fonts.css);
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-secondary-300: #f4f7fe;
   --color-title: #2b3674;

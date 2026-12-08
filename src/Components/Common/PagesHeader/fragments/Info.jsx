@@ -3,7 +3,7 @@ import { IoInformationCircleOutline } from "react-icons/io5";
 
 const Info = () => {
   return (
-    <div className="text-link *:text-lg">
+    <div className="text-slate-500 dark:text-slate-200 *:text-lg">
       <IoInformationCircleOutline />
     </div>
   );

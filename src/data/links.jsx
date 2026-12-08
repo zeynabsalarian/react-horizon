@@ -36,16 +36,16 @@ export const links = [
     icon: <FaUser />,
     href: "/Profile",
   },
-  {
-    id: 6,
-    title: "Sign In",
-    icon: <IoMdLock />,
-    href: "/login",
-  },
-  {
-    id: 7,
-    title: "Log Out",
-    icon: <BiLogOut />,
-    href: "/login",
-  },
+  // {
+  //   id: 6,
+  //   title: "Sign In",
+  //   icon: <IoMdLock />,
+  //   href: "/login",
+  // },
+  // {
+  //   id: 7,
+  //   title: "Log Out",
+  //   icon: <BiLogOut />,
+  //   href: "/login",
+  // },
 ];
