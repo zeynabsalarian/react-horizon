@@ -8,25 +8,29 @@ import Todo from "./Todo";
 const Todos = () => {
   const [todos, setTodos] = useState([]);
   const [showTodos, setShowTodos] = useState([]);
-  const [page, setPage] = useState(1);
-  const perPage = 7;
-  const pageHandler = (currpage , totalPage)=>{
-if(!currpage ===1){
-setPage(currpage+1)
-}
-if(!currpage ===1){
-setPage(currpage+1)
-}
-  }
+  const [currentPage, setCurrentPage] = useState(3);
+  const [itemsPerPage, setItemsPerPage] = useState(30);
+  const totalPages = Math.ceil(todos.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const handlePageChange = (page, type) => {
+    switch (type) {
+      case "+":
+        setCurrentPage(page + 1);
+        break;
+      case "-":
+        setCurrentPage(page - 1);
+        break;
+    }
+    fetchTodos();
+  };
 
   const fetchTodos = async () => {
     try {
       const allTodos = await getTodos();
       await setTodos(allTodos);
 
-      await setShowTodos(
-        [...allTodos].slice((page - 1) * perPage, page * perPage),
-      );
+      await setShowTodos([...allTodos].slice(startIndex, endIndex));
     } catch (err) {
       toast.error("Todos Loaded Failed!!!!!");
     }
@@ -34,7 +38,7 @@ setPage(currpage+1)
 
   useEffect(() => {
     fetchTodos();
-  }, []);
+  }, [currentPage]);
 
   return (
     <>
@@ -44,9 +48,10 @@ setPage(currpage+1)
           <Todo key={todo.id} {...todo} />
         ))}
         <Pagination
-          totalitems={todos.length}
-          perpage={perPage}
-          pageHandler={pageHandler}
+          totalPages={totalPages}
+          perpage={itemsPerPage}
+          currentPage={currentPage}
+          handlePageChange={handlePageChange}
         />
       </div>
     </>
