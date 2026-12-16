@@ -8,8 +8,8 @@ import Todo from "./Todo";
 const Todos = () => {
   const [todos, setTodos] = useState([]);
   const [showTodos, setShowTodos] = useState([]);
-  const [currentPage, setCurrentPage] = useState(3);
-  const [itemsPerPage, setItemsPerPage] = useState(30);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(7);
   const totalPages = Math.ceil(todos.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
@@ -31,6 +31,7 @@ const Todos = () => {
       await setTodos(allTodos);
 
       await setShowTodos([...allTodos].slice(startIndex, endIndex));
+      // console.log(todos);
     } catch (err) {
       toast.error("Todos Loaded Failed!!!!!");
     }

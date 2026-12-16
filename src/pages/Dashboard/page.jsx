@@ -1,5 +1,6 @@
 import PagesHeader from "../../Components/Common/PagesHeader";
 import Todos from "../../Components/Dashboard/Todos";
+import Products from "../../Components/Dashboard/Products";
 
 const page = () => {
   return (
@@ -11,7 +12,9 @@ const page = () => {
         <div className="col-span-3  rounded-xl p-4 bg-white">
           <Todos />
         </div>
-        <div className="col-span-2 bg-red-200 h-10"></div>
+        <div className="col-span-2  rounded-xl p-4 bg-white">
+          <Products />
+        </div>
       </section>
     </>
   );
