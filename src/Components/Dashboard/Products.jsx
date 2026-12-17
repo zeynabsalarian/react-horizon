@@ -1,25 +1,45 @@
-import React, { useEffect, useState } from "react";
-import { getAllProducts } from "../../services/products.service";
+import { useEffect, useState } from "react";
+import { getTestProducts } from "../../services/products.service";
 import { toast } from "sonner";
+import Product from "./Product";
+import SectionTitle from "../Template/SectionTitle";
 
 const Products = () => {
-  // const [firstSixData, setFirstSixData] = useState([]);
-  // const [secondSixData, setSecondSixData] = useState([]);
   const [products, setProducts] = useState([]);
+  const [productData, setProductData] = useState([]);
 
   const fetchProducts = async () => {
-    
+    try {
+      const allProducts = await getTestProducts();
+      await setProducts(allProducts);
+
+      // console.log("prodcuu", allProducts);
+
+      for (let i = 0; i < 12; ) {
+        let myObj = { dataP: allProducts[i], dataV: allProducts[i + 1] };
+        setProductData([...productData, myObj]);
+        i += 2;
+        console.log(productData);
+      }
+    } catch (err) {
+      // toast.error("Products Loaded Failed!!!!!");
+    }
   };
   useEffect(() => {
-    const testP = async () =>{};
+    fetchProducts();
   }, []);
   return (
     <div>
-      <div>First six Data</div>
-      <div>
-        {products.map((p) => (
-          <div>{p.title}</div>
+      <SectionTitle title="Products" />
+      <div className="mt-8 space-y-3">
+        {products.map((product) => (
+          <Product key={product.id} {...product} />
         ))}
+        {productData.map((p) => {
+          console.log(p);
+
+          <span>{p.dataP}</span>;
+        })}
       </div>
     </div>
   );

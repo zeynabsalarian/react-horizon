@@ -4,7 +4,7 @@ const Todo = ({ id, title, completed }) => {
   return (
     <div className="flex items-center justify-start gap-4  *:m-0">
       <input type="checkbox" checked={completed} />
-      <p>{title}</p>
+      <p className="truncate">{title}</p>
     </div>
   );
 };
