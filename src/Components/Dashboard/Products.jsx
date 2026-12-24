@@ -15,15 +15,23 @@ const Products = () => {
 
       // console.log("prodcuu", allProducts);
 
+      const newProduct = [];
       for (let i = 0; i < 12; ) {
-        let myObj = { dataP: allProducts[i], dataV: allProducts[i + 1] };
-        setProductData([...productData, myObj]);
+        // let myObj = { dataP: allProducts[i], dataV: allProducts[i + 1] };
+        // newProduct = [
+        //   ...newProduct,
+        //   { dataP: allProducts[i], dataV: allProducts[i + 1] },
+        // ];
+        newProduct.push("12");
         i += 2;
-        console.log(productData);
       }
+      console.log(newProduct);
+
+      setProductData(newProduct);
     } catch (err) {
       // toast.error("Products Loaded Failed!!!!!");
     }
+    // console.log(productData);
   };
   useEffect(() => {
     fetchProducts();
@@ -35,11 +43,10 @@ const Products = () => {
         {products.map((product) => (
           <Product key={product.id} {...product} />
         ))}
-        {productData.map((p) => {
-          console.log(p);
-
-          <span>{p.dataP}</span>;
-        })}
+        {productData.map((p) => (
+          <div key={p}>aaaa {p}</div>
+        ))}
+        <div>dddddddd</div>
       </div>
     </div>
   );
