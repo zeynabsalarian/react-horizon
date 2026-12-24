@@ -6,16 +6,16 @@ const LineChartIndex = ({ data }) => {
     <LineChart
       style={{
         width: "100%",
-        aspectRatio: 1.618,
-        maxWidth: 800,
+        aspectRatio: 2,
+        maxWidth: 200,
         margin: "auto",
       }}
       responsive
       data={data}
     >
       <Tooltip />
-      <Line type="monotone" dataKey="uv" dot={false} />
-      <Line type="monotone" dataKey="pv" dot={false} />
+      <Line type="monotone" dataKey="dataP" dot={false} />
+      <Line type="monotone" dataKey="dataV" dot={false} />
     </LineChart>
   );
 };

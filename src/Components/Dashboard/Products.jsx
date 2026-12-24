@@ -3,6 +3,7 @@ import { getTestProducts } from "../../services/products.service";
 import { toast } from "sonner";
 import Product from "./Product";
 import SectionTitle from "../Template/SectionTitle";
+import LineChartIndex from "./charts/LineChartIndex";
 
 const Products = () => {
   const [products, setProducts] = useState([]);
@@ -22,7 +23,10 @@ const Products = () => {
         //   ...newProduct,
         //   { dataP: allProducts[i], dataV: allProducts[i + 1] },
         // ];
-        newProduct.push("12");
+        newProduct.push({
+          dataP: allProducts[i].price,
+          dataV: allProducts[i + 1].price,
+        });
         i += 2;
       }
       console.log(newProduct);
@@ -43,10 +47,7 @@ const Products = () => {
         {products.map((product) => (
           <Product key={product.id} {...product} />
         ))}
-        {productData.map((p) => (
-          <div key={p}>aaaa {p}</div>
-        ))}
-        <div>dddddddd</div>
+        <LineChartIndex data={productData} />
       </div>
     </div>
   );
